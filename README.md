@@ -4,6 +4,10 @@ CS410 Text Information Systems final project · University of Illinois Urbana-Ch
 
 Search 198 public CS50 Stack Exchange discussions and 402 replies. The tool finds discussions by keywords or meaning, shows the matching passage in a reply, and links to the original post.
 
+## Project presentation
+
+[Project presentation (Illinois MediaSpace)](https://mediaspace.illinois.edu/media/t/1_n49sgymi)
+
 ## Try it offline
 
 1. [Download the project ZIP](https://github.com/fuarthur/cs410-course-discussion-search/releases/download/v2.0.0/CS410_Discussion_Search_Final_v2_Slim.zip) and extract it.
