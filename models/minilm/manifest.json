@@ -1,0 +1,15 @@
+{
+  "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "format": "ONNX INT8 ARM64",
+  "license": "Apache-2.0",
+  "files": {
+    "model.onnx": "onnx/model_qint8_arm64.onnx",
+    "tokenizer.json": "tokenizer.json"
+  },
+  "source": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "sha256": {
+    "model.onnx": "4278337fd0ff3c68bfb6291042cad8ab363e1d9fbc43dcb499fe91c871902474",
+    "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+  }
+}

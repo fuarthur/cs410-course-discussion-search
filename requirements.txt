@@ -1,0 +1,4 @@
+# Reproduce the measured Python 3.12 CPU environment.
+numpy==2.5.3
+onnxruntime==1.30.0
+tokenizers==0.23.2

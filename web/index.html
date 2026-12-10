@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#133a34">
+  <title>Course Discussion Search · CS50</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead"><div class="frame mast-inner">
+    <a href="/" class="home" aria-label="CS50 discussion archive home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><strong>CS50</strong><span class="mast-sep">/</span>Discussion archive</a>
+    <nav aria-label="Workspace"><button data-view="search" aria-current="page">Search</button><button data-view="compare">Compare</button><button data-view="benchmark">Evaluation</button></nav>
+  </div></header>
+  <main class="frame" id="main" tabindex="-1">
+    <section class="hero">
+      <div><h1 id="page-title">Course Discussion <em>Search</em></h1><p id="intro">Find an earlier CS50 question and the reply that addresses it.</p></div>
+      <dl class="collection" aria-label="Archive coverage"><div><dt>Discussions</dt><dd id="collection">—</dd></div><div><dt>Replies</dt><dd id="collection-answers">—</dd></div></dl>
+    </section>
+    <section id="workspace">
+      <form id="search-form" role="search" method="get" action="/">
+        <label class="sr-only" for="query">Search the discussion archive</label>
+        <div class="searchbar"><span class="lens" aria-hidden="true"></span><input id="query" name="q" type="search" placeholder="Describe the problem or paste an error message" autocomplete="off" maxlength="400"><button type="submit" class="submit">Search <span aria-hidden="true">↗</span></button></div>
+        <div class="controls">
+          <div class="selectors">
+            <label class="control"><span id="method-label">Method</span><select id="method" name="method" aria-labelledby="method-label"></select></label>
+            <span class="versus" id="versus" hidden>vs.</span>
+            <label class="control" id="right-control" hidden><span>Right method</span><select id="right-method"></select></label>
+          </div>
+          <details class="guide"><summary>Method guide</summary><dl>
+            <dt>BM25</dt><dd>Finds matching words and weights rare terms more heavily.</dd>
+            <dt>TF-IDF</dt><dd>Compares the weighted vocabulary shared by the query and each thread.</dd>
+            <dt>Semantic</dt><dd>Compares the meaning of the query and a combined thread summary.</dd>
+            <dt>Hybrid</dt><dd>Combines the positions from the BM25 and semantic lists.</dd>
+            <dt>Answer passages</dt><dd>Combines thread similarity with the strongest passage from any reply, then shows that passage in context.</dd>
+          </dl></details>
+        </div>
+      </form>
+      <section id="examples" aria-labelledby="examples-heading">
+        <div class="section-heading"><h2 id="examples-heading">Try a search</h2></div>
+        <div class="example-grid">
+          <button class="example" data-query="autograder abruptly stops processing"><span class="example-meta">Paraphrase</span><span class="example-title">Autograder abruptly stops processing</span><span class="arrow" aria-hidden="true">↗</span></button>
+          <button class="example" data-query="check50 unexpected end of input"><span class="example-meta">Error message</span><span class="example-title">Check50 unexpected end of input</span><span class="arrow" aria-hidden="true">↗</span></button>
+          <button class="example" data-query="My Hello.c filename starts with an uppercase letter. Why can't make find it?"><span class="example-meta">Answer passage</span><span class="example-title">Why can’t make find Hello.c?</span><span class="arrow" aria-hidden="true">↗</span></button>
+        </div>
+      </section>
+      <section id="results" hidden aria-labelledby="result-heading">
+        <div class="section-heading"><h2 id="result-heading">Search results</h2><span class="result-stat" id="result-stat" aria-live="polite" aria-atomic="true"></span></div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+        <div id="cards"></div>
+      </section>
+      <noscript><p>Enable JavaScript to search. The source package also includes a command-line interface.</p></noscript>
+    </section>
+    <section id="benchmark" hidden aria-label="Research results"><p id="bench-status" class="status" role="status"></p><div id="bench-content"></div></section>
+  </main>
+  <footer class="frame"><span>Questions and replies from <a href="https://cs50.stackexchange.com/" target="_blank" rel="noopener noreferrer">CS50 Stack Exchange ↗</a></span><span>CS 410 · Text Information Systems</span></footer>
+</body>
+</html>

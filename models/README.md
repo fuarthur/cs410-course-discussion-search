@@ -1,0 +1,13 @@
+# Sentence vectors for discussion search
+
+The bundled model is [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41). Sentence Transformers publishes its weights and tokenizer under Apache-2.0. The original export is named `onnx/model_qint8_arm64.onnx`. Its quantization profile was created for Arm CPUs. This project runs the ONNX graph through the CPU execution provider. The tested machine uses Apple Silicon. The upstream model card, license, artifact paths, revision and hashes are in `minilm/`.
+
+**What goes into search.** Every thread contributes its title, tags, question excerpt and representative answer excerpt to the original four methods. Answer passages also encodes windows from every reply. The representative answer also appears in the results. TF-IDF uses log term frequency and cosine similarity. BM25 uses k1 = 1.2 and b = 0.75.
+
+**What the encoder does.** Each query and thread goes through the same tokenizer and pretrained model. Input is capped at 256 word pieces, including special tokens. Hidden states for non-padding positions are averaged and normalized into one 384-component vector. The dot product of two unit vectors gives their cosine similarity. Long threads can therefore lose text near the end of their excerpts. All query vectors are computed at search time.
+
+**How the rankings combine.** Hybrid search takes the first 50 results of BM25 and the first 50 of semantic search. A thread at rank r contributes 1 / (60 + r) in each list where it appears. The highest sum comes first. Equal scores are ordered by ascending question ID. Semantic search always returns the nearest available threads for a query containing a letter or digit, including cases where all of the matches are weak. The displayed rank and score do not certify that an answer solves the problem.
+
+**Running offline.** Install the three packages in `requirements.txt` once to use all five ranking methods. The program reads weights and questions from disk. Building or querying the index requires no API key or network connection. To run just BM25 or TF-IDF from the CLI, Python's standard library is sufficient.
+
+**Refreshing after changing the data.** From the repository root, run `python search.py --prepare-index`. This precomputes the thread vectors in `models/minilm/documents.npz` and the answer-window vectors in `models/minilm/passages.npz`. The program uses a saved matrix only if its dimensions and fingerprint match the model settings and indexed texts. When the cache is absent or stale, the application computes its document vectors in memory. Running the preparation command saves the new copy. Query results and query vectors are never stored in this cache.
