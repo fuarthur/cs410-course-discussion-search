@@ -164,14 +164,15 @@ def main():
             print(f"\n{rank}. {thread['title']} ({score:.4f})")
             print(f"   {thread['question_excerpt']}")
             print(f"   Question: {thread['source_url']} | {thread['author']} | {thread['license']}")
+            answer = thread.get("answer")
             if "evidence" in hit:
                 evidence = hit["evidence"]
+                replies = thread.get("answers") or [answer]
+                answer = next(reply for reply in replies if reply["answer_id"] == evidence["answer_id"])
                 print(f"   Matched passage: {evidence['excerpt']}")
-                print(f"   Answer: {evidence['source_url']}")
-                continue
-            answer = thread.get("answer")
-            if answer:
+            elif answer:
                 print(f"   Community answer: {answer['excerpt']}")
+            if answer:
                 print(f"   Answer: {answer['source_url']} | {answer['author']} | {answer['license']}")
 
 

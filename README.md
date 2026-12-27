@@ -40,3 +40,16 @@ The app compares TF-IDF, BM25, MiniLM semantic search, reciprocal rank fusion, a
 | 40 community-linked duplicate titles | Hybrid found the original thread in the first five results for 28 titles. The titles came from outside the indexed collection and linked to 25 distinct target threads. |
 
 The first study used model-generated relevance labels. Independent human ratings were planned but were not collected. The other two studies use historical links and acceptance decisions from the forum. Open **Evaluation** in the app to inspect example rankings and source links. The app reads the same [recorded benchmark data](web/benchmark.json) in both editions.
+
+### Replay the duplicate-title study
+
+After installing the Python dependencies, run these commands from the project folder.
+
+```sh
+.venv/bin/python -m scripts.replay_duplicates
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+The first command checks the collection and linked question IDs, then runs all five methods on the 40 titles. It prints the top-five counts. It exits with an error if a count or the rank of the first linked thread differs from the recorded Python run. The [browser edition](portable/README.md) can order close matches differently.
+
+The second command checks that the terminal credits the reply it quotes, even when a different reply appears first in the archive. Both checks run offline and leave the data intact.
